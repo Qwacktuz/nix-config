@@ -44,14 +44,14 @@ type = "fetch"
 url = "github:hashicorp/homebrew-tap"
 type = "fetch"
 
-# -- Desktop and apps --
-[inputs.desktop.stylix]
+# -- Desktop and apps: tied to nixpkgs or home-manager, so also in system --
+[inputs.system.stylix]
 url = "github:nix-community/stylix"
 
-[inputs.desktop.spicetify-nix]
+[inputs.system.spicetify-nix]
 url = "github:Gerg-L/spicetify-nix"
 
-[inputs.desktop.nix-jetbrains-plugins]
+[inputs.system.nix-jetbrains-plugins]
 url = "github:nix-community/nix-jetbrains-plugins"
 
 # -- Flake plumbing and dev shell --
