@@ -1,8 +1,8 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   perSystem = { pkgs, lib, ... }: {
     checks.profile-policy = pkgs.writeText "profile-policy.json" (
-      builtins.toJSON (import ../../checks/profile-policy.nix { inherit self lib; })
+      builtins.toJSON (import ../../checks/profile-policy.nix { inherit self inputs lib; })
     );
     checks.secrets =
       pkgs.runCommand "check-repository-secrets"

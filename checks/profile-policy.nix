@@ -1,4 +1,8 @@
-{ self, lib }:
+{
+  self,
+  inputs,
+  lib,
+}:
 let
   luna = self.darwinConfigurations.luna.config;
   saguaro = self.darwinConfigurations.saguaro.config;
@@ -56,12 +60,12 @@ let
     name:
     if lib.hasInfix "/" name then
       name == "hashicorp/tap/hashicorp-vagrant"
-      && builtins.pathExists "${self.inputs.hashicorp-tap}/Casks/hashicorp-vagrant.rb"
+      && builtins.pathExists "${inputs.hashicorp-tap}/Casks/hashicorp-vagrant.rb"
     else
-      builtins.pathExists "${self.inputs.homebrew-cask}/Casks/${builtins.substring 0 1 name}/${name}.rb"
+      builtins.pathExists "${inputs.homebrew-cask}/Casks/${builtins.substring 0 1 name}/${name}.rb"
       || (
         lib.hasPrefix "font-" name
-        && builtins.pathExists "${self.inputs.homebrew-cask}/Casks/font/font-${builtins.substring 5 1 name}/${name}.rb"
+        && builtins.pathExists "${inputs.homebrew-cask}/Casks/font/font-${builtins.substring 5 1 name}/${name}.rb"
       );
   predictableBrew =
     host: !host.homebrew.onActivation.autoUpdate && !host.homebrew.onActivation.upgrade;
