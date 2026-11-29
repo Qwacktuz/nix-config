@@ -22,9 +22,10 @@ configuration; the active module does not deploy it. Keep its ciphertext and
 recipient rule unless that optional setup is deliberately retired.
 
 `secrets/home.yaml` contains the private SSH host configuration, Obsidian
-workspace paths, and a GitHub token. Each value is encrypted; its field name and public age
-recipients remain visible. Home Manager decrypts the selected values on activation/login into
-the user's runtime secret directory, with mode `0600`, and maintains links at:
+workspace paths, and a GitHub token. Each value is encrypted; its field name and
+public age recipients remain visible. Home Manager decrypts the selected values
+on activation/login into the user's runtime secret directory, with mode `0600`,
+and maintains links at:
 
 ```text
 ~/.config/sops-nix/secrets/ssh_config
@@ -78,7 +79,17 @@ and then revoke the old token on GitHub. Check it without printing it:
 
 ```sh
 nix config show access-tokens | grep -q 'github.com=' && echo "token set"
+echo "$TACK_NIX_CONF_TOKENS"   # should print 1
 ```
+
+Never run `nix config show access-tokens` by itself: it prints the token.
+
+Each host needs the personal age identity described above; its SSH host key
+cannot decrypt `home.yaml`. Before the first switch, check for an unmanaged
+`~/.config/nix/nix.conf`, which Home Manager may refuse to replace. Afterwards,
+log out and back in. If the secret is missing on Linux, run
+`systemctl --user status sops-nix`. As of 2026-11-29, this has been tested live
+only on Luna; the other four configurations evaluate but have not been tested.
 
 ## How encryption works
 
