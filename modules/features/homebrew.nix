@@ -4,12 +4,10 @@ let
 in
 
 {
-  flake-file.inputs.nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-
   flake.modules.darwin.homebrew =
     { config, lib, ... }:
     {
-      imports = lib.optionals (inputs ? nix-homebrew) [ inputs.nix-homebrew.darwinModules.nix-homebrew ];
+      imports = [ inputs.nix-homebrew.darwinModules.nix-homebrew ];
 
       nix-homebrew = {
         enable = true;

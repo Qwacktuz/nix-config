@@ -28,8 +28,6 @@ let
     };
 in
 {
-  flake-file.inputs.apple-silicon.url = "github:nix-community/nixos-apple-silicon";
-
   flake.darwinConfigurations = lib.mapAttrs mkDarwin {
     saguaro = "aarch64-darwin";
     luna = "aarch64-darwin";
