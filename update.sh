@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Format, check and switch the current host, then offer Homebrew
 # upgrades on macOS.
-# Does not update input pins (use `nix flake update` for that).
+# Does not update input pins (use `tack update` in the dev shell for that).
 
 set -euo pipefail
 
