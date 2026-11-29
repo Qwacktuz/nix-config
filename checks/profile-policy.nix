@@ -150,7 +150,7 @@ assert lib.assertMsg (
 ) "Luna and Saguaro must have identical formula, Home Manager, and system package sets";
 assert lib.assertMsg (
   lib.all (name: builtins.elem name (casks sol)) [
-    "brave-origin"
+    # "brave-origin"
     "signal"
     "proton-pass"
     "ghostty"
@@ -261,7 +261,7 @@ assert lib.assertMsg (
   (home luna).programs.ghostty.package == null
   && (home luna).programs.zed-editor.package == null
   && (home luna).programs.vscodium.package == null
-  && (home luna).programs.brave-origin.package == null
+  # && (home luna).programs.brave-origin.package == null
 ) "Home Manager must configure Brew-owned apps without installing them";
 assert lib.assertMsg (
   (home luna).programs.nh.flake == "/Users/kaktus/nix-config"

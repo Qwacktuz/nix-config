@@ -7,7 +7,7 @@
       aerospace
       homebrew
       ghostty
-      brave
+      # brave
       spicetify
       yubikey
       stylix
@@ -15,7 +15,7 @@
     ];
     home-manager.users.${config.userName}.imports = with config.flake.modules.homeManager; [
       profile-core
-      brave
+      # brave
       spicetify
       ssh-private-keys
     ];

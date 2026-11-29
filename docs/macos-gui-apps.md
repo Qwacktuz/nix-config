@@ -30,7 +30,7 @@ Brewfile avoids that dependency graph without updating unrelated inputs.
 Disabled casks are not added to the Brewfile. No application is silently replaced by a
 different product.
 
-Ghostty, Brave Origin, Zed, VSCodium, KeePassXC, Obsidian, LocalSend,
+Ghostty, Zed, VSCodium, KeePassXC, Obsidian, LocalSend,
 Yubico Authenticator, Tailscale, OrbStack, UTM, Prism Launcher, and the other
 apps in the [package profiles](profiles.md) use casks. WireGuard remains an App Store
 installation managed by Homebrew Bundle. The inactive examples under

@@ -13,7 +13,7 @@ Sol imports `darwin.profile-core`, `darwin.profile-dev` and `darwin.profile-crea
 `darwin.profile-full`, giving them the same casks, formulas, App Store apps,
 Home Manager packages and system packages.
 
-Core includes Brave Origin, Signal, Proton Pass, Ghostty, Spotify, the existing
+Core includes Signal, Proton Pass, Ghostty, Spotify, the existing
 desktop utilities, messaging/mail apps, backup and study apps. Git, SSH/SOPS,
 YubiKey support, AeroSpace and theming remain core infrastructure. Specialist
 security tools belong to `security`. OrbStack, UTM, Lima and QEMU belong to `dev`.
@@ -50,7 +50,8 @@ mpv and Xournal++ are in creative. See [GUI ownership](macos-gui-apps.md).
 
 ## Linux and validation
 
-Cholla explicitly selects `homeManager.profile-full`; Fishhook selects the
+Cholla explicitly selects `homeManager.profile-full` and the `brave` feature
+(Brave Origin is not selected on macOS); Fishhook selects the
 CLI foundation, `homeManager.profile-cli`, defined in `core.nix`. Linux package
 availability filters and platform-specific lists preserve their pre-refactor
 package inventories. The NixOS desktop/server profiles contain system setup,
