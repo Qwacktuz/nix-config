@@ -21,7 +21,8 @@
     url = "github:numtide/treefmt-nix";
     inputs.nixpkgs.follows = "nixpkgs";
   };
-  # Keep devenv's own nixpkgs so its binary stays cached.
+  # nix-auto-follow points devenv's nixpkgs at ours in flake.lock.
+  # The devenv CLI in the shell comes from pkgs, not this input.
   flake-file.inputs.devenv = {
     url = "github:cachix/devenv";
     inputs.flake-parts.follows = "flake-parts";
