@@ -35,12 +35,12 @@ All pins are in use. These groups can be updated separately:
 | Group | Pins | Why they move together |
 | --- | --- | --- |
 | `system` | `nixpkgs`, `nix-darwin`, `home-manager`, `sops-nix`, `apple-silicon`, `stylix`, `spicetify-nix`, `nix-jetbrains-plugins` | Stylix sets Home Manager options; JetBrains plugin data must match the IDE versions in nixpkgs |
-| `brew` | `nix-homebrew`, `homebrew-core`, `homebrew-cask`, `hashicorp-tap` | Homebrew must be able to read the pinned taps |
+| `brew` | `nix-homebrew`, `homebrew-core`, `homebrew-cask` | Homebrew must be able to read the pinned taps |
 | `dev` | `flake-parts`, `import-tree`, `systems`, `devenv`, `treefmt-nix`, `tack` | Flake plumbing and the dev shell |
 
 Groups do not detect dependencies. If two pins must match, put them in the same
 group. Only Cholla evaluates `nix-jetbrains-plugins` and `apple-silicon`. Only
-the Macs evaluate `stylix`, `spicetify-nix`, and `hashicorp-tap`.
+the Macs evaluate `stylix` and `spicetify-nix`.
 
 `[all_follow]` applies to matching inputs at any depth. For example, every
 input named `nixpkgs` or `nixpkgs-lib` uses our `nixpkgs`. To let one pin keep

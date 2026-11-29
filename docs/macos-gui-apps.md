@@ -120,6 +120,19 @@ pinned cask's `zap :not_required` stanza being incompatible with the Nix-managed
 Homebrew 7.0.4 parser. Nixpkgs and Homebrew pins can advance independently;
 validate the implementation against the pinned taps before switching.
 
+Vagrant uses the `vagrant` cask from homebrew-cask. It used to use
+`hashicorp-vagrant` from HashiCorp's tap. Both install the same package into
+`/opt/vagrant`, so removing the old cask after installing the new one can delete
+Vagrant. Before the first switch to this configuration, run this on each Mac
+with the old cask:
+
+```sh
+brew uninstall --cask hashicorp-vagrant
+```
+
+Do not use `--zap`, which also deletes `~/.vagrant.d`. If `vagrant` is missing
+after switching, run `brew reinstall --cask vagrant`.
+
 Sources: [AeroSpace installation](https://nikitabobko.github.io/AeroSpace/guide#homebrew-installation-preferred),
 [JetBrains plugin installation](https://www.jetbrains.com/help/idea/install-plugins-from-the-command-line.html),
 [Spicetify configuration](https://spicetify.app/docs/customization/config-file).

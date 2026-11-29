@@ -13,7 +13,7 @@
       "orbstack"
       "utm"
       "android-studio"
-      "hashicorp/tap/hashicorp-vagrant"
+      "vagrant"
       "raspberry-pi-imager"
       "royal-tsx"
       "omnissa-horizon-client"

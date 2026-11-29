@@ -3,7 +3,6 @@
     "apple-silicon": "github:nix-community/nixos-apple-silicon",
     "devenv": "github:cachix/devenv",
     "flake-parts": "github:hercules-ci/flake-parts",
-    "hashicorp-tap": "github:hashicorp/homebrew-tap",
     "home-manager": "github:nix-community/home-manager/master",
     "homebrew-cask": "github:homebrew/homebrew-cask",
     "homebrew-core": "github:homebrew/homebrew-core",
@@ -44,19 +43,6 @@
     "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
     "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
     "lastModified": 1793576659,
-    "public": true
-  },
-  "hashicorp-tap": {
-    "type": "github",
-    "owner": "hashicorp",
-    "repo": "homebrew-tap",
-    "rev": "1b62449a1bc62d6a49132a7e552ea22025241b58",
-    "narHash": "sha256-+I3uhZ7wM95cNz/kM3C4J8pGy82fYsebbT0vg+iLOy8=",
-    "lastModified": 1795610892,
-    "archive": {
-      "hash": "sha256-bQTvGPFzkub+KLQm2Qw3ovlKbJa0/t8T8rixtFWBO6I=",
-      "outHash": "sha256-NtSFRQT/8NLZ40DBJx6oCAHL0MlU3KC5N5x8bw/PYFk="
-    },
     "public": true
   },
   "home-manager": {
