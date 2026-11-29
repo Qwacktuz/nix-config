@@ -62,6 +62,7 @@
         gcma = "git add --all && git commit -m";
         gtag = "git tag -ma";
         gch = "git checkout";
+        gsw = "git switch";
         gchb = "git checkout -b";
         glog = "git log --oneline --decorate --graph";
         glol = "git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset'";
