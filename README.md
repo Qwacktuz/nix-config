@@ -70,6 +70,10 @@ without installing apps. `--no-build` evaluates checks but does not execute
 check derivations. Cholla's full system requires its Asahi firmware location;
 cross-platform outputs may need a builder for their architecture.
 
+GitHub Actions builds the `x86_64-linux` checks and evaluates every host on
+pushes to `main` and pull requests. It does not build hosts, run the cask
+checker, or test activation. Dependabot updates only the workflow's actions.
+
 Track new files before evaluating the Git-backed flake. In a colocated Jujutsu
 checkout, `jj status` snapshots them into the working-copy change. Named project
 shells share this repository's pins; projects needing independent versions

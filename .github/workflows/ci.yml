@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: Build Linux checks
+        run: nix flake check --no-update-lock-file --print-build-logs
+
+      # Evaluates every host without building it, so one Linux runner covers
+      # macOS and ARM. Disabling IFD keeps evaluation from needing their builders.
+      - name: Evaluate all hosts
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          failed=0
+          for kind in darwinConfigurations nixosConfigurations; do
+            hosts=$(nix eval --json --no-update-lock-file ".#$kind" --apply builtins.attrNames | jq -r '.[]')
+            for host in $hosts; do
+              echo "::group::$kind.$host"
+              if ! nix eval --raw --no-update-lock-file \
+                --option allow-import-from-derivation false \
+                ".#$kind.$host.config.system.build.toplevel.drvPath"; then
+                echo "::error::$kind.$host failed to evaluate"
+                failed=1
+              fi
+              echo
+              echo "::endgroup::"
+            done
+          done
+          exit "$failed"
