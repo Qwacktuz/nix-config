@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Regenerate, format, check and switch the current host.
+# Regenerate, format, check and switch the current host, then offer Homebrew
+# upgrades on macOS.
 # Does not update input pins (use `nix flake update` for that).
 
 set -euo pipefail
@@ -29,6 +30,24 @@ nix flake check
 # nh picks the configuration matching this machine's hostname.
 echo "Switching $(hostname -s)..."
 nh "$platform" switch .
+
+# Activation never upgrades Homebrew packages, so offer it separately. Versions
+# come from the pinned taps. Don't add --greedy: it compares install receipts
+# rather than app bundles and can downgrade apps that updated themselves.
+if [[ $platform == darwin ]] && command -v brew &>/dev/null; then
+  outdated=$(brew outdated --quiet)
+  if [[ -n $outdated ]]; then
+    brew upgrade --dry-run
+    read -rp "Upgrade Homebrew packages? (y/n): " answer
+    if [[ $answer =~ ^[Yy]$ ]]; then
+      brew upgrade || echo "Some Homebrew upgrades failed; see above." >&2
+    else
+      echo "Skipping Homebrew upgrades."
+    fi
+  else
+    echo "Homebrew packages are up to date with the pinned taps."
+  fi
+fi
 
 read -rp "Collect garbage? (y/n): " answer
 if [[ $answer =~ ^[Yy]$ ]]; then
