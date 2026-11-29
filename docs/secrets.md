@@ -14,8 +14,8 @@ described below. User identities for `home.yaml` and system identities for
 provide editing access; they do not provision boot-time decryption.
 
 `modules/features/sops.nix` imports the Home Manager sops-nix module on all
-five hosts through `profile-cli`. The input is pinned in `flake.lock` and follows
-the existing nixpkgs input. It works with Linux user systemd and macOS launchd.
+five hosts through `profile-cli`. The input is pinned with tack and follows the
+existing nixpkgs pin. It works with Linux user systemd and macOS launchd.
 
 `secrets/luna.yaml` is retained for the disabled Luna lock-screen contact
 configuration; the active module does not deploy it. Keep its ciphertext and

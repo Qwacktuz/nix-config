@@ -5,8 +5,9 @@ maintenance notes; historical implementation details remain in Git history.
 
 ## Structure and invariants
 
-- `flake.nix` is generated. Declare inputs in the modules, then run
-  `nix run .#write-flake` (with GNU coreutils on macOS).
+- `flake.nix` is handwritten. Inputs are pinned in `.tack/pins.toml` and moved
+  with `tack update`; never edit the lock or resolver by hand. `devenv-root` is
+  the only native flake input. See the [README](../README.md).
 - `modules/` is imported as flake-parts modules using import-tree. Keep plain
   data/check expressions outside it. `_cholla-hwconfig.nix` is a retained
   generated reference; `modules/hardware/cholla.nix` owns the active definition.
