@@ -35,7 +35,8 @@
         age
         ssh-to-age
         gitleaks
-        # nixpkgs only has tack 1.x, which lacks groups and freeze.
+        # The pinned nixpkgs has tack 1.x, which lacks groups and freeze. Use
+        # pkgs.tack once it has 2.x; see docs/tack.md.
         (callPackage "${inputs.tack}/nix/package.nix" { })
       ];
     in

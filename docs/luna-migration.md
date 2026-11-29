@@ -9,7 +9,8 @@ work; this checklist describes the current configuration.
 
 1. Install Determinate Nix; the Darwin hosts set `nix.enable = false`.
 2. Clone the repository to `~/nix-config` for the out-of-store dotfile links.
-   Track new configuration files before evaluating the Git-backed flake.
+   Track new configuration files before evaluating the Git-backed flake. If any
+   pins are patched, [build them first](tack.md#patched-pins-on-other-machines).
 3. Provision the machine's SSH host identity and enroll its public age recipient
    for `secrets/pubkeys.yaml`. Restore or enroll a user age identity for the
    user secrets. Follow [secrets.md](secrets.md), including decryption checks.

@@ -1,8 +1,8 @@
 # Nix configuration flake
 
 Personal NixOS and nix-darwin configuration using flake-parts and the dendritic
-module pattern. `flake.nix` is generated from `modules/`; edit input declarations
-there rather than editing the generated file directly.
+module pattern. `flake.nix` is handwritten and loads `modules/`. Inputs are
+pinned in `.tack/pins.toml`; see the [tack guide](docs/tack.md).
 
 | Host | Platform | Selection |
 | --- | --- | --- |
@@ -40,6 +40,7 @@ Home Manager keeps supported app settings without duplicating cask installs.
 Font Awesome is installed through `fonts.packages` to avoid an incompatible
 Homebrew cask stanza.
 
+- [Pinning inputs with tack: updates, groups, freezes, and patches](docs/tack.md)
 - [Profile selection and package placement](docs/profiles.md)
 - [macOS app ownership and post-switch helpers](docs/macos-gui-apps.md)
 - [Local English/Bokmål writing checks](docs/writing.md)
@@ -80,41 +81,24 @@ shells share this repository's pins; projects needing independent versions
 should keep their own flakes and locks.
 
 Inputs are pinned with [tack](https://github.com/manic-systems/tack), not
-`flake.lock`. Edit `.tack/pins.toml`; tack writes `.tack/pins.lock.json` and the
-resolver `.tack/default.nix`. Do not edit those two by hand. Run tack from the
-dev shell:
+`flake.lock`. Edit `.tack/pins.toml` and update one group (`system`, `brew`, or
+`dev`) at a time from the dev shell:
 
 ```sh
-tack look                  # show available updates without changing anything
-tack update                # update every pin
-tack update brew           # update one group or pin
-tack freeze nixpkgs        # skip a pin in group and full updates
-tack unfreeze nixpkgs
-tack undo                  # revert the last tack change
-tack add NAME URL          # add a pin; move it into a group in pins.toml
-tack tree                  # show pins and what they follow
-tack dedup                 # find duplicate transitive inputs
+tack look
+tack update brew
+nix flake check
+nh darwin build .          # on Linux: nh os build .
 ```
 
-Groups are `system`, `brew`, and `dev`. Stylix depends on home-manager options
-and JetBrains plugins on nixpkgs IDE versions, so both stay in `system`. `[all_follow]` points every
-matching transitive input at our pin. Naming a frozen pin explicitly still
-updates it. After updating the `tack` pin, reload the dev shell and run
-`tack init --resolver` to refresh the resolver.
+`nix flake check` does not build hosts, so build before switching. Read the
+[tack guide](docs/tack.md) for the full workflow. **Before adding a patch, read
+[what other machines and CI need](docs/tack.md#patched-pins-on-other-machines).**
 
-GitHub allows 60 API requests per hour without a token; past that, tack reports
-`FAILED: auth`. Nix and tack read a read-only token from SOPS to raise the
-limit. See [GitHub token](docs/secrets.md#github-token).
-
-`nix flake check` does not build hosts, so also run `nh darwin build .` or
-`nh os build .` before switching. `nix flake update` does not update these pins. `flake.lock` holds only
-`devenv-root`, which `.envrc` overrides. Use `inputs`, not `self.inputs` or
-`inputs'`, to reach pins from modules. After an update, check Homebrew
-implementation/tap compatibility as well as Nix evaluation.
 `update.sh` formats, checks, switches the current host (by hostname, Darwin or
 NixOS), offers Homebrew upgrades on macOS, and optionally runs cleanup; it does
-not update input pins. Homebrew upgrades use
-the pinned taps and stay separate from activation.
+not update input pins. Homebrew upgrades use the pinned taps and stay separate
+from activation.
 
 ## Wallpaper
 
@@ -135,5 +119,5 @@ Ordinary Nix data and check expressions belong outside this import tree.
 - [flake-parts](https://flake.parts)
 - [Dendritic design](https://github.com/Doc-Steve/dendritic-design-with-flake-parts)
 - [Dendrix](https://dendrix.oeiuwq.com)
-- [tack pin reference](https://github.com/manic-systems/tack/blob/v2.0.0/docs/pins-toml.md)
+- [tack v2.0.0 pin reference](https://github.com/manic-systems/tack/blob/v2.0.0/docs/pins-toml.md)
 - [Nix cheat sheet](https://jdheyburn.co.uk/blog/nix-cheat-sheet)
