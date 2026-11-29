@@ -1,0 +1,77 @@
+# What we want. `tack update` resolves it into pins.lock.json, which Nix reads.
+# Reference: https://github.com/manic-systems/tack/blob/v2.0.0/docs/pins-toml.md
+#
+# [inputs.<group>.<pin>]: groups work anywhere a pin name does, for example
+# `tack update brew`.
+
+# Every input with one of these names, at any depth, uses our pin.
+# Opt a pin out with `exclude_follow = ["nixpkgs"]`.
+[all_follow]
+nixpkgs = ["nixpkgs-lib"]
+systems = "systems"
+flake-parts = "flake-parts"
+treefmt-nix = "treefmt-nix"
+
+# -- System --
+[inputs.system.nixpkgs]
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+
+[inputs.system.nix-darwin]
+url = "github:nix-darwin/nix-darwin/master"
+
+[inputs.system.home-manager]
+url = "github:nix-community/home-manager/master"
+
+[inputs.system.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.system.apple-silicon]
+url = "github:nix-community/nixos-apple-silicon"
+
+# -- Homebrew: the implementation and taps must stay compatible --
+[inputs.brew.nix-homebrew]
+url = "github:zhaofengli/nix-homebrew"
+
+[inputs.brew.homebrew-core]
+url = "github:homebrew/homebrew-core"
+type = "fetch"
+
+[inputs.brew.homebrew-cask]
+url = "github:homebrew/homebrew-cask"
+type = "fetch"
+
+[inputs.brew.hashicorp-tap]
+url = "github:hashicorp/homebrew-tap"
+type = "fetch"
+
+# -- Desktop and apps --
+[inputs.desktop.stylix]
+url = "github:nix-community/stylix"
+
+[inputs.desktop.spicetify-nix]
+url = "github:Gerg-L/spicetify-nix"
+
+[inputs.desktop.nix-jetbrains-plugins]
+url = "github:nix-community/nix-jetbrains-plugins"
+
+# -- Flake plumbing and dev shell --
+[inputs.dev.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.dev.import-tree]
+url = "github:denful/import-tree"
+
+[inputs.dev.systems]
+url = "github:nix-systems/default"
+
+[inputs.dev.devenv]
+url = "github:cachix/devenv"
+
+[inputs.dev.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+
+# Source for the tack CLI in the dev shell. Follows release tags, not main.
+[inputs.dev.tack]
+url = "github:manic-systems/tack"
+type = "fetch"
+tag = "v{version}"
