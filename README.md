@@ -96,20 +96,18 @@ tack tree                  # show pins and what they follow
 tack dedup                 # find duplicate transitive inputs
 ```
 
-Groups are `system`, `brew`, `desktop`, and `dev`. `[all_follow]` points every
+Groups are `system`, `brew`, and `dev`. Stylix depends on home-manager options
+and JetBrains plugins on nixpkgs IDE versions, so both stay in `system`. `[all_follow]` points every
 matching transitive input at our pin. Naming a frozen pin explicitly still
 updates it. After updating the `tack` pin, reload the dev shell and run
 `tack init --resolver` to refresh the resolver.
 
-GitHub allows 60 API requests per hour without a token, and a few full
-`tack look` or `tack update` runs can use them up. tack then reports
-`FAILED: auth`. Wait an hour, or pass a token for one command:
+GitHub allows 60 API requests per hour without a token; past that, tack reports
+`FAILED: auth`. Nix and tack read a read-only token from SOPS to raise the
+limit. See [GitHub token](docs/secrets.md#github-token).
 
-```sh
-GH_TOKEN=$(gh auth token) tack update
-```
-
-`nix flake update` does not update these pins. `flake.lock` holds only
+`nix flake check` does not build hosts, so also run `nh darwin build .` or
+`nh os build .` before switching. `nix flake update` does not update these pins. `flake.lock` holds only
 `devenv-root`, which `.envrc` overrides. Use `inputs`, not `self.inputs` or
 `inputs'`, to reach pins from modules. After an update, check Homebrew
 implementation/tap compatibility as well as Nix evaluation.
