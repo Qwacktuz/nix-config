@@ -150,13 +150,7 @@ The ignored `.tack/patched*` links keep the source from being garbage-collected.
 If the dev shell already works, `tack materialize` does the same job. Repeat
 this when a patch or patched pin changes, or if the source is missing.
 
-CI does not do this yet. **Before pushing a patched pin, add this step to
-`.github/workflows/ci.yml` after Nix is installed and before the checks:**
-
-```yaml
-- name: Build patched pins
-  run: nix-build .tack -A _patched -o .tack/patched
-```
+CI runs the same command before its checks.
 
 ## Update tack
 
