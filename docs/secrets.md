@@ -14,21 +14,22 @@ described below. User identities for `home.yaml` and system identities for
 provide editing access; they do not provision boot-time decryption.
 
 `modules/features/sops.nix` imports the Home Manager sops-nix module on all
-five hosts through `profile-cli`. The input is pinned in `flake.lock` and follows
-the existing nixpkgs input. It works with Linux user systemd and macOS launchd.
+five hosts through `profile-cli`. The input is pinned with tack and follows the
+existing nixpkgs pin. It works with Linux user systemd and macOS launchd.
 
 `secrets/luna.yaml` is retained for the disabled Luna lock-screen contact
 configuration; the active module does not deploy it. Keep its ciphertext and
 recipient rule unless that optional setup is deliberately retired.
 
-`secrets/home.yaml` contains the private SSH host configuration and Obsidian
-workspace paths. Each value is encrypted; its field name and public age
+`secrets/home.yaml` contains the private SSH host configuration, Obsidian
+workspace paths, and a GitHub token. Each value is encrypted; its field name and public age
 recipients remain visible. Home Manager decrypts the selected values on activation/login into
 the user's runtime secret directory, with mode `0600`, and maintains links at:
 
 ```text
 ~/.config/sops-nix/secrets/ssh_config
 ~/.config/sops-nix/secrets/obsidian_workspaces
+~/.config/sops-nix/secrets/nix_access_tokens
 ```
 
 SSH includes the first file before its public defaults; Neovim reads the second
@@ -56,6 +57,28 @@ Saguaro's current `~/.config/sops/age/keys.txt` identity.
 Git uses macOS Keychain, or a one-hour in-memory credential cache on Linux.
 Existing `~/.git-credentials` files are not automatically migrated or deleted.
 Reauthenticate with the new helper, then remove any obsolete plaintext store.
+
+## GitHub token
+
+`nix_access_tokens` raises the GitHub API limit for Nix and tack. Use a
+fine-grained token limited to public repositories, with no extra permissions
+and an expiry date. The value is one Nix setting:
+
+```text
+access-tokens = github.com=github_pat_...
+```
+
+`~/.config/nix/nix.conf` includes the decrypted file, so the Nix store holds
+only its path. `TACK_NIX_CONF_TOKENS=1` lets tack read it, along with any login
+in Nix's `netrc-file`. Never put the token in `nix.custom.conf`, which is
+generated from this repository. Root does not read the user configuration.
+
+To rotate it, run `sops secrets/home.yaml`, replace the value, switch each host,
+and then revoke the old token on GitHub. Check it without printing it:
+
+```sh
+nix config show access-tokens | grep -q 'github.com=' && echo "token set"
+```
 
 ## How encryption works
 

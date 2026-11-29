@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Actions only. Flake inputs are updated manually so write-flake also runs.
+  # Actions only. Inputs are pinned with tack, which Dependabot does not support.
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -120,10 +120,6 @@ pinned cask's `zap :not_required` stanza being incompatible with the Nix-managed
 Homebrew 7.0.4 parser. Nixpkgs and Homebrew pins can advance independently;
 validate the implementation against the pinned taps before switching.
 
-`check-flake-file` checks that generated `flake.nix` matches the declarations.
-If it fails, inspect the generator's diff rather than assuming an old failure
-still applies. GNU coreutils may be required on macOS (see the README).
-
 Sources: [AeroSpace installation](https://nikitabobko.github.io/AeroSpace/guide#homebrew-installation-preferred),
 [JetBrains plugin installation](https://www.jetbrains.com/help/idea/install-plugins-from-the-command-line.html),
 [Spicetify configuration](https://spicetify.app/docs/customization/config-file).

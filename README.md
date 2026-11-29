@@ -47,7 +47,7 @@ Homebrew cask stanza.
 - [Repository maintenance notes](docs/MEMORY.md)
 - [Remaining proposals](docs/todo-audit.md)
 
-Homebrew taps are immutable and pinned by `flake.lock`. Activation does not
+Homebrew taps are immutable and pinned by tack. Activation does not
 update or upgrade packages, but `cleanup = "uninstall"` removes unselected
 managed packages. Individual apps may have their own update mechanisms.
 
@@ -79,18 +79,41 @@ checkout, `jj status` snapshots them into the working-copy change. Named project
 shells share this repository's pins; projects needing independent versions
 should keep their own flakes and locks.
 
-Regenerate `flake.nix` after changing module input declarations:
+Inputs are pinned with [tack](https://github.com/manic-systems/tack), not
+`flake.lock`. Edit `.tack/pins.toml`; tack writes `.tack/pins.lock.json` and the
+resolver `.tack/default.nix`. Do not edit those two by hand. Run tack from the
+dev shell:
 
 ```sh
-nix shell nixpkgs#coreutils --command nix run .#write-flake
+tack look                  # show available updates without changing anything
+tack update                # update every pin
+tack update brew           # update one group or pin
+tack freeze nixpkgs        # skip a pin in group and full updates
+tack unfreeze nixpkgs
+tack undo                  # revert the last tack change
+tack add NAME URL          # add a pin; move it into a group in pins.toml
+tack tree                  # show pins and what they follow
+tack dedup                 # find duplicate transitive inputs
 ```
 
-GNU coreutils supplies flags required by the generator on macOS. Regeneration
-is separate from updating inputs with `nix flake update`. After an input update,
-check Homebrew implementation/tap compatibility as well as Nix evaluation.
-`update.sh` regenerates the flake, formats, checks, switches the current host
-(by hostname, Darwin or NixOS), offers Homebrew upgrades on macOS, and
-optionally runs cleanup; it does not update input pins. Homebrew upgrades use
+Groups are `system`, `brew`, and `dev`. Stylix depends on home-manager options
+and JetBrains plugins on nixpkgs IDE versions, so both stay in `system`. `[all_follow]` points every
+matching transitive input at our pin. Naming a frozen pin explicitly still
+updates it. After updating the `tack` pin, reload the dev shell and run
+`tack init --resolver` to refresh the resolver.
+
+GitHub allows 60 API requests per hour without a token; past that, tack reports
+`FAILED: auth`. Nix and tack read a read-only token from SOPS to raise the
+limit. See [GitHub token](docs/secrets.md#github-token).
+
+`nix flake check` does not build hosts, so also run `nh darwin build .` or
+`nh os build .` before switching. `nix flake update` does not update these pins. `flake.lock` holds only
+`devenv-root`, which `.envrc` overrides. Use `inputs`, not `self.inputs` or
+`inputs'`, to reach pins from modules. After an update, check Homebrew
+implementation/tap compatibility as well as Nix evaluation.
+`update.sh` formats, checks, switches the current host (by hostname, Darwin or
+NixOS), offers Homebrew upgrades on macOS, and optionally runs cleanup; it does
+not update input pins. Homebrew upgrades use
 the pinned taps and stay separate from activation.
 
 ## Wallpaper
@@ -112,6 +135,5 @@ Ordinary Nix data and check expressions belong outside this import tree.
 - [flake-parts](https://flake.parts)
 - [Dendritic design](https://github.com/Doc-Steve/dendritic-design-with-flake-parts)
 - [Dendrix](https://dendrix.oeiuwq.com)
-- [flake-file](https://github.com/vic/flake-file)
-- [Automatic lock following](https://github.com/fzakaria/nix-auto-follow)
+- [tack pin reference](https://github.com/manic-systems/tack/blob/v2.0.0/docs/pins-toml.md)
 - [Nix cheat sheet](https://jdheyburn.co.uk/blog/nix-cheat-sheet)

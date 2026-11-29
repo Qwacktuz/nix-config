@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Regenerate, format, check and switch the current host, then offer Homebrew
+# Format, check and switch the current host, then offer Homebrew
 # upgrades on macOS.
-# Does not update input pins (use `nix flake update` for that).
+# Does not update input pins (use `tack update` in the dev shell for that).
 
 set -euo pipefail
 
@@ -16,10 +16,6 @@ Linux) platform=os ;;
   exit 1
   ;;
 esac
-
-# Regenerate first so format and check see the real flake.nix.
-echo "Regenerating flake.nix..."
-nix shell nixpkgs#coreutils --command nix run .#write-flake
 
 echo "Formatting..."
 nix fmt

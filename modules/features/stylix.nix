@@ -1,19 +1,12 @@
 { inputs, ... }:
 {
-  flake-file.inputs.stylix = {
-    url = "github:nix-community/stylix";
-    inputs.nixpkgs.follows = "nixpkgs";
-    inputs.flake-parts.follows = "flake-parts";
-    inputs.systems.follows = "systems";
-  };
-
   flake.modules.darwin.stylix =
     { config, lib, ... }:
     let
       wallpaper = config.stylix.image;
     in
     {
-      imports = lib.optionals (inputs ? stylix) [ inputs.stylix.darwinModules.stylix ];
+      imports = [ inputs.stylix.darwinModules.stylix ];
 
       stylix.enable = true;
       stylix.enableReleaseChecks = false;
