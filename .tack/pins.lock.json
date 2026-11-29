@@ -50,12 +50,12 @@
     "type": "github",
     "owner": "hashicorp",
     "repo": "homebrew-tap",
-    "rev": "ec38e601175a15b85a6e48dfa76ac9f7414a1609",
-    "narHash": "sha256-9khJub/zkYQKBcG87nOD+7lL9fcQ+too+fcoAaiU9lo=",
-    "lastModified": 1794595268,
+    "rev": "1b62449a1bc62d6a49132a7e552ea22025241b58",
+    "narHash": "sha256-+I3uhZ7wM95cNz/kM3C4J8pGy82fYsebbT0vg+iLOy8=",
+    "lastModified": 1795610892,
     "archive": {
-      "hash": "sha256-G+yiU1O0qtz0zg8OTxhOfVP0lBwAjDgBOlwutDKCPKs=",
-      "outHash": "sha256-GJ+pJQ5i3CPYR8i/2hqTOCpQtvf1MoRIXZ3wcCPnnmo="
+      "hash": "sha256-bQTvGPFzkub+KLQm2Qw3ovlKbJa0/t8T8rixtFWBO6I=",
+      "outHash": "sha256-NtSFRQT/8NLZ40DBJx6oCAHL0MlU3KC5N5x8bw/PYFk="
     },
     "public": true
   },
@@ -72,12 +72,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "4181f7a7fc911534eedc921e788bc4fe118126f7",
-    "narHash": "sha256-K4SVIOAsxq+6ydC4GEsRtYe0V0Io3f2pB1wwUQEL/bc=",
-    "lastModified": 1795008824,
+    "rev": "40dbb7a8617421274a1c8877bc5c0149ae0c644a",
+    "narHash": "sha256-kR8vzjwN2H4FWoE79wls8AjgzacUZA0MwERW+9LGnTk=",
+    "lastModified": 1795965336,
     "archive": {
-      "hash": "sha256-zDqnVPl7+zZqgMCpNQ5HXIKkLAH7QH0+nrptx+lVGsY=",
-      "outHash": "sha256-rSu6sk7tCnBYLRu6/KGj1QKa5D32TmM5st0QeiOHrlE="
+      "hash": "sha256-z0BNriAH/xzUvSbyMqrc5I2QU58lDbiNvwuOUGFFl/E=",
+      "outHash": "sha256-B7iJXha9e2ip5PFIrjmkUB2rQ0NSriGfZUBvQJpDe7U="
     },
     "public": true
   },
@@ -85,12 +85,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "df69c4ae50a5c295943b98a727fcc48fd0c8d585",
-    "narHash": "sha256-z4XxqwYiD7oCDGHwv4nHP91h1BMiPJN8dTEL3RTWwO4=",
-    "lastModified": 1795009302,
+    "rev": "788fe570eb4e8cf0582c027c838364e474cf6c02",
+    "narHash": "sha256-HvIwkCXUS2n/8bYzGkH3JEJdN4Gj/5K6ZMy77SKZ2kM=",
+    "lastModified": 1795967753,
     "archive": {
-      "hash": "sha256-9KOwk12pTS9PA8GtNFRAu3pjeW7vekIQhsduUoVlIW4=",
-      "outHash": "sha256-9uF4JusnZcxOe3UqYC/b2qXn9/3v4drNkKdHra2NRrc="
+      "hash": "sha256-Z3Gqa8UJZJypfs5s7C1wV6fUndjXDN23JYCLbybutSk=",
+      "outHash": "sha256-ashCWgfayCc7qHLBXASVshQygj0Wi24rrtv8GpT1K84="
     },
     "public": true
   },
@@ -116,9 +116,9 @@
     "type": "github",
     "owner": "zhaofengli",
     "repo": "nix-homebrew",
-    "rev": "52bc87da3f30c2261a6d1cfef3c892097b53daeb",
-    "narHash": "sha256-oDYLVD8KGT/M57c8HziYSSj0le4wCyA+jZ7+/qUS91M=",
-    "lastModified": 1793543863,
+    "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
+    "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+    "lastModified": 1795755327,
     "public": true
   },
   "nix-jetbrains-plugins": {
