@@ -55,10 +55,6 @@
         url = "github:hashicorp/homebrew-tap";
         flake = false;
       };
-      tw93-mole = {
-        url = "github:tw93/homebrew-tap";
-        flake = false;
-      };
     };
   };
 }

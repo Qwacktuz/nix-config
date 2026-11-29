@@ -20,7 +20,6 @@ in
         taps = {
           "homebrew/homebrew-core" = inputs.homebrew-core;
           "homebrew/homebrew-cask" = inputs.homebrew-cask;
-          "tw93/homebrew-mole" = inputs.tw93-mole;
           "hashicorp/homebrew-tap" = inputs.hashicorp-tap;
         };
       };

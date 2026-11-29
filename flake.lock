@@ -666,8 +666,7 @@
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
         "systems": "systems",
-        "treefmt-nix": "treefmt-nix_2",
-        "tw93-mole": "tw93-mole"
+        "treefmt-nix": "treefmt-nix_2"
       }
     },
     "rust-overlay": {
@@ -889,22 +888,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "tw93-mole": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794800686,
-        "narHash": "sha256-uzxYdt7wsVbG0fHtLjF9injcCTdGkh1lTnLcs5GK9+Y=",
-        "owner": "tw93",
-        "repo": "homebrew-tap",
-        "rev": "ab2892a348cb79f09af7a14d4f7216492ef4d5ef",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tw93",
-        "repo": "homebrew-tap",
         "type": "github"
       }
     }

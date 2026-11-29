@@ -79,9 +79,5 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    tw93-mole = {
-      url = "github:tw93/homebrew-tap";
-      flake = false;
-    };
   };
 }
