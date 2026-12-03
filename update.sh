@@ -1,9 +1,49 @@
 #!/usr/bin/env bash
-# Format, check and switch the current host, then offer Homebrew
-# upgrades on macOS.
-# Does not update input pins (use `tack update` in the dev shell for that).
+# One updater for every host, Darwin or NixOS.
+#
+#   ./update.sh                    pull, format, check and switch this host
+#   ./update.sh --pins [GROUP...]  also update tack pins first (default groups:
+#                                  system brew dev), then commit them
+#   ./update.sh --no-pull          skip `git pull`
+#
+# Update pins on one machine with --pins and push; on every other host, a plain
+# ./update.sh pulls and switches to them. See docs/tack.md.
 
 set -euo pipefail
+
+usage() {
+  sed -n '2,10s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"
+}
+
+pull=true
+pins=false
+groups=()
+while (($#)); do
+  case "$1" in
+  --pins) pins=true ;;
+  --no-pull) pull=false ;;
+  -h | --help)
+    usage
+    exit 0
+    ;;
+  -*)
+    echo "Unknown option: $1" >&2
+    usage >&2
+    exit 1
+    ;;
+  *)
+    if ! $pins; then
+      echo "Groups are only valid after --pins: $1" >&2
+      exit 1
+    fi
+    groups+=("$1")
+    ;;
+  esac
+  shift
+done
+if $pins && ((${#groups[@]} == 0)); then
+  groups=(system brew dev)
+fi
 
 # Run from the flake root, wherever the repo is cloned.
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -16,6 +56,125 @@ Linux) platform=os ;;
   exit 1
   ;;
 esac
+host=$(hostname -s)
+
+ask() {
+  local answer
+  read -rp "$1 (y/n): " answer
+  [[ $answer =~ ^[Yy]$ ]]
+}
+
+# -- Sync the checkout --------------------------------------------------------
+
+if $pull; then
+  if ! git symbolic-ref -q HEAD >/dev/null; then
+    echo "Not on a branch (detached HEAD); skipping git pull."
+  elif ! git rev-parse -q --verify '@{upstream}' >/dev/null; then
+    echo "Branch has no upstream; skipping git pull."
+  else
+    echo "Pulling $(git rev-parse --abbrev-ref '@{upstream}')..."
+    if ! git pull --ff-only; then
+      echo "git pull failed. Resolve it, or rerun with --no-pull." >&2
+      exit 1
+    fi
+  fi
+fi
+
+# Patched pins must be in the store before the flake can evaluate. Does
+# nothing when no pins are patched.
+if [[ -d .tack/patches ]]; then
+  echo "Building patched pins..."
+  nix-build .tack -A _patched -o .tack/patched
+fi
+
+# -- Update pins --------------------------------------------------------------
+
+# Evaluate every host without building it, as CI does. Catches a pin update
+# that only breaks another machine.
+eval_all_hosts() {
+  local kind name failed=0
+  for kind in darwinConfigurations nixosConfigurations; do
+    for name in $(nix eval --raw ".#$kind" --apply 'h: toString (builtins.attrNames h)'); do
+      echo "  $kind.$name"
+      if ! nix eval --raw --option allow-import-from-derivation false \
+        ".#$kind.$name.config.system.build.toplevel.drvPath" >/dev/null; then
+        echo "  $kind.$name failed to evaluate" >&2
+        failed=1
+      fi
+    done
+  done
+  return "$failed"
+}
+
+if $pins; then
+  if [[ -n $(git status --porcelain -- .tack) ]]; then
+    echo "Uncommitted changes in .tack; commit or revert them before --pins." >&2
+    exit 1
+  fi
+
+  # Use the dev shell's tack if it is active; otherwise build the same pinned
+  # release directly.
+  if command -v tack &>/dev/null; then
+    tack=tack
+  else
+    echo "Building tack..."
+    # shellcheck disable=SC2016 # Nix interpolates ${inputs.tack}, not the shell.
+    tack="$(nix-build --no-out-link -E '
+      let
+        inputs = import ./.tack;
+        pkgs = import inputs.nixpkgs { };
+      in
+      pkgs.callPackage "${inputs.tack}/nix/package.nix" { }
+    ')/bin/tack"
+  fi
+
+  updated=()
+  for group in "${groups[@]}"; do
+    echo "Updating pins: $group..."
+    "$tack" update "$group"
+
+    # Successful groups are staged, so this shows only this group's changes.
+    if git diff --quiet -- .tack && [[ -z $(git ls-files --others --exclude-standard -- .tack) ]]; then
+      echo "No changes in $group."
+      continue
+    fi
+
+    echo "Checking $group..."
+    if nix flake check && nh "$platform" build . && eval_all_hosts; then
+      updated+=("$group")
+      # Stage, so the next group's diff shows only its own changes.
+      git add -- .tack
+    else
+      echo "Update of $group failed; reverting it." >&2
+      "$tack" undo || true
+      git checkout -- .tack
+      git clean -fdq -- .tack
+    fi
+  done
+
+  if ((${#updated[@]})); then
+    if [[ $platform == darwin ]] && [[ " ${updated[*]} " == *" brew "* ]]; then
+      echo "Checking Homebrew casks for $host..."
+      python3 scripts/check-brew-casks.py "$host" ||
+        echo "Some casks are unavailable; see above." >&2
+    fi
+
+    git diff --cached --stat -- .tack
+    message="chore: update ${updated[*]} pins"
+    if ask "Commit \"$message\"?"; then
+      git commit -m "$message" -- .tack
+      if git rev-parse -q --verify '@{upstream}' >/dev/null && ask "Push?"; then
+        git push
+      fi
+    else
+      echo "Leaving the pin updates staged and uncommitted."
+    fi
+  else
+    echo "No pins were updated."
+  fi
+fi
+
+# -- Switch -------------------------------------------------------------------
 
 echo "Formatting..."
 nix fmt
@@ -24,7 +183,7 @@ echo "Checking flake..."
 nix flake check
 
 # nh picks the configuration matching this machine's hostname.
-echo "Switching $(hostname -s)..."
+echo "Switching $host..."
 nh "$platform" switch .
 
 # Activation never upgrades Homebrew packages, so offer it separately. Versions
@@ -34,8 +193,7 @@ if [[ $platform == darwin ]] && command -v brew &>/dev/null; then
   outdated=$(brew outdated --quiet)
   if [[ -n $outdated ]]; then
     brew upgrade --dry-run
-    read -rp "Upgrade Homebrew packages? (y/n): " answer
-    if [[ $answer =~ ^[Yy]$ ]]; then
+    if ask "Upgrade Homebrew packages?"; then
       brew upgrade || echo "Some Homebrew upgrades failed; see above." >&2
     else
       echo "Skipping Homebrew upgrades."
@@ -45,8 +203,7 @@ if [[ $platform == darwin ]] && command -v brew &>/dev/null; then
   fi
 fi
 
-read -rp "Collect garbage? (y/n): " answer
-if [[ $answer =~ ^[Yy]$ ]]; then
+if ask "Collect garbage?"; then
   echo "Collecting garbage..."
   nh clean all
   nix store optimise

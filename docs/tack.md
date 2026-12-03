@@ -78,8 +78,14 @@ Use `darwinConfigurations` for Macs. Then commit and switch:
 ```sh
 git add .tack
 git commit -m "chore: update brew pins"
-./update.sh               # formats, checks, and switches; never moves pins
+./update.sh               # pulls, formats, checks, and switches
 ```
+
+`./update.sh --pins [GROUP...]` automates this section: it updates each group
+(default `system brew dev`), runs `nix flake check`, builds this host,
+evaluates every host, and undoes a group that fails. On a Mac it runs the cask
+checker after a `brew` update. It then offers to commit and push, and switches.
+Other hosts pick the pins up with a plain `./update.sh`.
 
 ### Undo an update
 

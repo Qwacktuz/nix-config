@@ -95,10 +95,16 @@ nh darwin build .          # on Linux: nh os build .
 [tack guide](docs/tack.md) for the full workflow. **Before adding a patch, read
 [what other machines and CI need](docs/tack.md#patched-pins-on-other-machines).**
 
-`update.sh` formats, checks, switches the current host (by hostname, Darwin or
-NixOS), offers Homebrew upgrades on macOS, and optionally runs cleanup; it does
-not update input pins. Homebrew upgrades use the pinned taps and stay separate
-from activation.
+`update.sh` is the updater for every host. It pulls the checkout
+(`--no-pull` skips this), formats, checks, switches the current host (by
+hostname, Darwin or NixOS), offers Homebrew upgrades on macOS, and optionally
+runs cleanup. Homebrew upgrades use the pinned taps and stay separate from
+activation.
+
+To move pins, run `./update.sh --pins` on one machine. It updates the `system`,
+`brew` and `dev` groups one at a time (or the groups you name), checks, builds
+and evaluates every host after each, reverts a group that fails, and offers to
+commit and push. Then run `./update.sh` on the other hosts.
 
 ## Wallpaper
 
