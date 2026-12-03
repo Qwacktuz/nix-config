@@ -102,8 +102,8 @@ runs cleanup. Homebrew upgrades use the pinned taps and stay separate from
 activation.
 
 To move pins, run `./update.sh --pins` on one machine. It updates the `system`,
-`brew` and `dev` groups one at a time (or the groups you name), checks, builds
-and evaluates every host after each, reverts a group that fails, and offers to
+`brew` and `dev` groups one at a time (or the groups you name), evaluates every
+host, checks and builds after each, reverts a group that fails, and offers to
 commit and push. Then run `./update.sh` on the other hosts.
 
 ## Wallpaper

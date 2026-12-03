@@ -82,8 +82,8 @@ git commit -m "chore: update brew pins"
 ```
 
 `./update.sh --pins [GROUP...]` automates this section: it updates each group
-(default `system brew dev`), runs `nix flake check`, builds this host,
-evaluates every host, and undoes a group that fails. On a Mac it runs the cask
+(default `system brew dev`), evaluates every host, runs `nix flake check`,
+builds this host, and undoes a group that fails. On a Mac it runs the cask
 checker after a `brew` update. It then offers to commit and push, and switches.
 Other hosts pick the pins up with a plain `./update.sh`.
 

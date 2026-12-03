@@ -139,8 +139,10 @@ if $pins; then
       continue
     fi
 
+    # Cheapest first: evaluating every host takes seconds and catches most
+    # breakage; building this host takes minutes.
     echo "Checking $group..."
-    if nix flake check && nh "$platform" build . && eval_all_hosts; then
+    if eval_all_hosts && nix flake check && nh "$platform" build .; then
       updated+=("$group")
       # Stage, so the next group's diff shows only its own changes.
       git add -- .tack
@@ -155,8 +157,9 @@ if $pins; then
   if ((${#updated[@]})); then
     if [[ $platform == darwin ]] && [[ " ${updated[*]} " == *" brew "* ]]; then
       echo "Checking Homebrew casks for $host..."
-      python3 scripts/check-brew-casks.py "$host" ||
-        echo "Some casks are unavailable; see above." >&2
+      # Use Nix's Python: macOS may only have the Xcode placeholder.
+      nix shell nixpkgs#python3 -c python3 scripts/check-brew-casks.py "$host" ||
+        echo "The cask check failed; see above." >&2
     fi
 
     git diff --cached --stat -- .tack
