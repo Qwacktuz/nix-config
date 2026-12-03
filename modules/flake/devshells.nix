@@ -51,6 +51,8 @@
         programs.nixfmt.package = pkgs.nixfmt;
 
         programs.shfmt.enable = true;
+        # Newer treefmt-nix no longer defaults to 2, so shfmt would use tabs.
+        programs.shfmt.indent_size = 2;
         programs.shellcheck.enable = true;
 
         # Python linting and formatting
