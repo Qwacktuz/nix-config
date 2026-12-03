@@ -97,8 +97,8 @@ nh darwin build .          # on Linux: nh os build .
 
 `update.sh` is the updater for every host. It pulls the checkout
 (`--no-pull` skips this), formats, checks, switches the current host (by
-hostname, Darwin or NixOS), offers Homebrew upgrades on macOS, and optionally
-runs cleanup. Homebrew upgrades use the pinned taps and stay separate from
+hostname, Darwin or NixOS), offers Homebrew upgrades and reapplies Spicetify
+after Spotify updates on macOS, and optionally runs cleanup. Homebrew upgrades use the pinned taps and stay separate from
 activation.
 
 To move pins, run `./update.sh --pins` on one machine. It updates the `system`,

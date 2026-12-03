@@ -206,6 +206,25 @@ if [[ $platform == darwin ]] && command -v brew &>/dev/null; then
   fi
 fi
 
+# A Spotify update, from Homebrew or Spotify's own updater, replaces the app
+# and drops Spicetify's patch. Reapply when Spotify is unpatched or newer than
+# the version Spicetify last backed up. On NixOS, spicetify-nix patches Spotify
+# during the build, so switching is enough.
+if [[ $platform == darwin ]] && command -v spicetify-apply &>/dev/null; then
+  spotify=/Applications/Spotify.app
+  if [[ -d $spotify ]]; then
+    version=$(defaults read "$spotify/Contents/Info" CFBundleShortVersionString 2>/dev/null || true)
+    backed_up=$(sed -n '/^\[Backup\]/,/^\[/s/^version *= *//p' "${XDG_CONFIG_HOME:-$HOME/.config}/spicetify/config-xpui.ini" 2>/dev/null || true)
+    if [[ ! -f $spotify/Contents/Resources/Apps/xpui/spicetify-config.json ]] ||
+      [[ -n $version && $backed_up != "$version"* ]]; then
+      echo "Reapplying Spicetify to Spotify ${version:-(unknown version)}..."
+      spicetify-apply || echo "spicetify-apply failed; see above." >&2
+    else
+      echo "Spicetify is applied to Spotify $version."
+    fi
+  fi
+fi
+
 if ask "Collect garbage?"; then
   echo "Collecting garbage..."
   nh clean all

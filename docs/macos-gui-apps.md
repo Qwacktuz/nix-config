@@ -83,9 +83,12 @@ spicetify-apply
 
 The helper configures the cask's Spotify path and applies the declared theme
 and extensions. Spicetify's writable configuration and backup state remain in
-the user's directory. Reapply after Spotify upgrades; an upstream Spotify
-change may require updating the Nix-managed Spicetify CLI first. The helper
-is explicit and is not run during system activation.
+the user's directory. Spotify updates, from Homebrew or Spotify's own updater,
+remove the patch. `update.sh` reapplies it when Spotify is unpatched or newer
+than the version Spicetify last backed up; run the helper yourself between
+updates. An upstream Spotify change may require updating the Nix-managed
+Spicetify CLI first. Activation does not run the helper. On NixOS,
+spicetify-nix patches Spotify during the build, so switching is enough.
 
 AeroSpace uses `services.aerospace.enable = true` and its existing settings.
 The native nix-darwin module installs the application and starts its Nix store
