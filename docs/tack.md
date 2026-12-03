@@ -105,9 +105,12 @@ tack unfreeze nixpkgs
 update nixpkgs` moves it and freezes the new revision. To skip a pin once, use
 `tack update system --exclude nixpkgs`.
 
-As of 2026-11-29, the latest nixpkgs and JetBrains plugin data break Cholla
-because `com.jetbrains.rust` is missing for the new IDE version. The committed
-pins work. Until this is fixed, freeze `nixpkgs` before updating `system`.
+A nixpkgs update can bring a JetBrains IDE version before
+`nix-jetbrains-plugins` has every plugin for it. Cholla then skips the missing
+plugins with an evaluation warning (`jetbrains: no idea … build of …`) instead
+of failing, so `nixpkgs` does not need freezing. The plugins return once they
+are published. As of 2026-12-03, IDEA 2026.3 lacks `com.jetbrains.rust` and
+`org.jetbrains.android`.
 
 ## Add or remove a pin
 

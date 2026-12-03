@@ -66,11 +66,25 @@
             } "$@"
           ''
         else
-          (jbLib.buildIdeWithPlugins pkgs pkgs.jetbrains.${name} (commonPlugins ++ specificPlugins))
-          .overrideAttrs
-            (_: {
-              disallowedReferences = [ ];
-            });
+          let
+            ide = pkgs.jetbrains.${name};
+            # Plugins published for this exact IDE version. A new IDE release
+            # can land in nixpkgs before a plugin is rebuilt for it; skip those
+            # plugins with a warning rather than fail the whole host, so
+            # nixpkgs does not need freezing. They return once published.
+            available =
+              (pkgs.callPackage "${inputs.nix-jetbrains-plugins}/plugins.nix" { }).${ide.pname}.${ide.version}
+                or { };
+            wanted = lib.unique (commonPlugins ++ specificPlugins);
+            missing = lib.filter (id: !(available ? ${id})) wanted;
+          in
+          lib.warnIf (missing != [ ])
+            "jetbrains: no ${name} ${ide.version} build of ${lib.concatStringsSep ", " missing}; skipping."
+            (
+              (jbLib.buildIdeWithPlugins pkgs ide (lib.subtractLists missing wanted)).overrideAttrs (_: {
+                disallowedReferences = [ ];
+              })
+            );
 
     in
     {
