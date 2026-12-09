@@ -36,7 +36,7 @@
       "protonvpn"
       "tuta-mail"
       "element"
-      "legcord"
+      "vesktop"
       "proton-mail"
       "proton-mail-bridge"
       "mos"
@@ -88,7 +88,7 @@
             signal-desktop
             element-desktop
             vorta
-            legcord
+            vesktop
             jdupes
           ]
         )
