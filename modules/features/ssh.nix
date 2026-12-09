@@ -20,7 +20,7 @@
             "ssh-agent"
             "start"
             "--vault-name"
-            "Dev"
+            "Homelab"
             "--socket-path"
             protonAgent
             "--refresh-interval"
