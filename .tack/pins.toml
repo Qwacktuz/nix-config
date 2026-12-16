@@ -65,9 +65,3 @@ url = "github:cachix/devenv"
 
 [inputs.dev.treefmt-nix]
 url = "github:numtide/treefmt-nix"
-
-# Source for the tack CLI in the dev shell. Follows release tags, not main.
-[inputs.dev.tack]
-url = "github:manic-systems/tack"
-type = "fetch"
-tag = "v{version}"

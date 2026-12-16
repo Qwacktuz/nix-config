@@ -25,7 +25,7 @@ In modules, use `inputs.NAME`. `self.inputs` and flake-parts' `inputs'` contain
 only native flake inputs. Commit everything under `.tack` that Git does not
 ignore: the flake cannot see untracked files.
 
-The dev shell provides the tack CLI, built from the pinned `tack` release.
+The dev shell provides the tack CLI from the pinned nixpkgs.
 Unless a pin is [patched](#patches), builds do not need the CLI.
 
 ## Pins and groups
@@ -36,7 +36,7 @@ All pins are in use. These groups can be updated separately:
 | --- | --- | --- |
 | `system` | `nixpkgs`, `nix-darwin`, `home-manager`, `sops-nix`, `apple-silicon`, `stylix`, `spicetify-nix`, `nix-jetbrains-plugins` | Stylix sets Home Manager options; JetBrains plugin data must match the IDE versions in nixpkgs |
 | `brew` | `nix-homebrew`, `homebrew-core`, `homebrew-cask` | Homebrew must be able to read the pinned taps |
-| `dev` | `flake-parts`, `import-tree`, `systems`, `devenv`, `treefmt-nix`, `tack` | Flake plumbing and the dev shell |
+| `dev` | `flake-parts`, `import-tree`, `systems`, `devenv`, `treefmt-nix` | Flake plumbing and the dev shell |
 
 Groups do not detect dependencies. If two pins must match, put them in the same
 group. Only Cholla evaluates `nix-jetbrains-plugins` and `apple-silicon`. Only
@@ -163,22 +163,17 @@ CI runs the same command before its checks.
 
 ## Update tack
 
+The CLI comes from the pinned nixpkgs, so it updates with the `system` group.
+After a nixpkgs update that brings a new tack release, reload the dev shell and
+regenerate the resolver:
+
 ```sh
-tack update tack
 direnv reload
 tack init --resolver      # update .tack/default.nix to match the CLI
 ```
 
 Review the release notes and resolver diff. Then check, build, and commit. Do
 not run `tack init --force`: it overwrites `pins.toml`.
-
-The CLI has its own pin because the pinned nixpkgs has tack 1.x, which lacks
-groups and freeze. As of 2026-11-29, nixpkgs-unstable has 2.0.0. Once the pinned
-nixpkgs has 2.0.0 or later:
-
-1. Replace the `callPackage` line in `modules/flake/devshells.nix` with `tack`.
-2. Reload the dev shell and run `tack init --resolver`.
-3. Run `tack rm tack`, then check, build, and commit.
 
 ## GitHub rate limit
 

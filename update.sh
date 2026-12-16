@@ -112,19 +112,18 @@ if $pins; then
     exit 1
   fi
 
-  # Use the dev shell's tack if it is active; otherwise build the same pinned
-  # release directly.
+  # Use the dev shell's tack if it is active; otherwise build the same one
+  # from the pinned nixpkgs.
   if command -v tack &>/dev/null; then
     tack=tack
   else
     echo "Building tack..."
-    # shellcheck disable=SC2016 # Nix interpolates ${inputs.tack}, not the shell.
     tack="$(nix-build --no-out-link -E '
       let
         inputs = import ./.tack;
         pkgs = import inputs.nixpkgs { };
       in
-      pkgs.callPackage "${inputs.tack}/nix/package.nix" { }
+      pkgs.tack
     ')/bin/tack"
   fi
 
