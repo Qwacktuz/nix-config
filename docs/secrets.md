@@ -234,19 +234,23 @@ Do not use this user module for boot-time passwords or system services.
 
 ### SSH client keys and Proton Pass
 
-MacBooks use the Proton Pass CLI agent with the `Homelab` vault. Log in once with
-`pass-cli login` on each MacBook. Home Manager starts the agent at login and
-refreshes vault keys every five minutes. Encrypted SSH key items need a Hidden
+The MacBooks and Cholla use the Proton Pass CLI agent with the `Homelab` vault.
+Log in once with `pass-cli login` on each host. Home Manager starts the agent at
+login (launchd on macOS, a systemd user service on Linux) and refreshes vault
+keys every five minutes. macOS uses the Homebrew `pass-cli`; Linux uses the
+nixpkgs build, which keeps its session key in the desktop keyring (KWallet's
+Secret Service on Cholla). Encrypted SSH key items need a Hidden
 custom field named `Passphrase` containing the key passphrase.
 
-The core profile selects `ssh-private-keys`, which deploys public `.pub`
+The core profile selects `ssh-private-keys`, which turns on the agent and deploys public `.pub`
 selectors and two FIDO
 `*_sk` handles from `secrets/ssh.yaml`. Software private keys remain encrypted in
 that file for recovery but are no longer declared as SOPS runtime secrets.
 Fishhook selects CLI only and does not deploy this key bundle.
 
-Darwin uses `ssh_config_proton` in `secrets/home.yaml`, with software
-`IdentityFile` entries pointing to `.pub` files. Linux retains `ssh_config`.
+Hosts with the agent use `ssh_config_proton` in `secrets/home.yaml`, with
+software `IdentityFile` entries pointing to `.pub` files. Fishhook, which has no
+agent, retains `ssh_config`.
 `IdentitiesOnly yes` selects the matching agent key rather than offering every
 vault key. Import software keys into Proton Pass before activating this change;
 this configuration does not upload private keys or passphrases.

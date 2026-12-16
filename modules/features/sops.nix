@@ -31,7 +31,7 @@
         secrets = {
           ssh_config = {
             mode = "0600";
-            key = if pkgs.stdenv.hostPlatform.isDarwin then "ssh_config_proton" else "ssh_config";
+            key = if config.local.protonPassSshAgent.enable then "ssh_config_proton" else "ssh_config";
           };
           obsidian_workspaces.mode = "0600";
           nix_access_tokens.mode = "0600";

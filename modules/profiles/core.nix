@@ -17,7 +17,6 @@
       profile-core
       # brave
       spicetify
-      ssh-private-keys
     ];
     fonts.packages = [ pkgs.font-awesome ];
 
@@ -61,6 +60,7 @@
       ghostty
       syncthing
       yubikey
+      ssh-private-keys
     ];
     home.packages =
       (with pkgs; [

@@ -37,6 +37,8 @@
       sshDir = "${config.home.homeDirectory}/.ssh";
     in
     {
+      local.protonPassSshAgent.enable = true;
+
       sops.secrets = lib.genAttrs keyFiles (name: {
         sopsFile = ../../secrets/ssh.yaml;
         key = "keys/${name}";
