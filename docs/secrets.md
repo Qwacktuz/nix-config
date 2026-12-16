@@ -234,7 +234,7 @@ Do not use this user module for boot-time passwords or system services.
 
 ### SSH client keys and Proton Pass
 
-MacBooks use the Proton Pass CLI agent with the `Dev` vault. Log in once with
+MacBooks use the Proton Pass CLI agent with the `Homelab` vault. Log in once with
 `pass-cli login` on each MacBook. Home Manager starts the agent at login and
 refreshes vault keys every five minutes. Encrypted SSH key items need a Hidden
 custom field named `Passphrase` containing the key passphrase.
@@ -244,8 +244,6 @@ selectors and two FIDO
 `*_sk` handles from `secrets/ssh.yaml`. Software private keys remain encrypted in
 that file for recovery but are no longer declared as SOPS runtime secrets.
 Fishhook selects CLI only and does not deploy this key bundle.
-Activation removes old software-private-key links only when they point to the
-expected SOPS runtime paths; independent regular files are left untouched.
 
 Darwin uses `ssh_config_proton` in `secrets/home.yaml`, with software
 `IdentityFile` entries pointing to `.pub` files. Linux retains `ssh_config`.
