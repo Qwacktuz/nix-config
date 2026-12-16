@@ -55,5 +55,4 @@ let
 in
 {
   flake.modules.homeManager.zsh-aliases = zshAliases;
-  flake.modules.homeManager.zsh_alias = zshAliases;
 }

@@ -55,8 +55,6 @@ in
       inputs.sops-nix.nixosModules.sops
       coreModule
     ];
-    # Remove the old /etc-managed key file before SOPS takes over its path.
-    system.activationScripts.setupSecrets.deps = [ "etc" ];
   };
   flake.modules.darwin.system-base = {
     imports = [

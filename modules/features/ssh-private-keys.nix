@@ -35,9 +35,6 @@
         "uio_id_ed25519.pub"
       ];
       sshDir = "${config.home.homeDirectory}/.ssh";
-      retiredKeys = map (lib.removeSuffix ".pub") (
-        builtins.filter (name: lib.hasSuffix ".pub" name && !(lib.hasInfix "_sk" name)) keyFiles
-      );
     in
     {
       sops.secrets = lib.genAttrs keyFiles (name: {
@@ -50,16 +47,6 @@
       home.activation.sshPrivateKeyDirectory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${lib.getExe' pkgs.coreutils "mkdir"} -p ${lib.escapeShellArg sshDir}
         run ${lib.getExe' pkgs.coreutils "chmod"} 700 ${lib.escapeShellArg sshDir}
-      '';
-
-      home.activation.retireSopsSshPrivateKeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        for name in ${lib.escapeShellArgs retiredKeys}; do
-          path=${lib.escapeShellArg sshDir}/"$name"
-          target=${lib.escapeShellArg "${config.xdg.configHome}/sops-nix/secrets"}/"$name"
-          if [ -L "$path" ] && [ "$(${lib.getExe' pkgs.coreutils "readlink"} "$path")" = "$target" ]; then
-            run ${lib.getExe' pkgs.coreutils "rm"} -- "$path"
-          fi
-        done
       '';
     };
 }
