@@ -60,8 +60,8 @@ url = "github:denful/import-tree"
 [inputs.dev.systems]
 url = "github:nix-systems/default"
 
-[inputs.dev.devenv]
-url = "github:cachix/devenv"
+[inputs.dev.git-hooks]
+url = "github:cachix/git-hooks.nix"
 
 [inputs.dev.treefmt-nix]
 url = "github:numtide/treefmt-nix"

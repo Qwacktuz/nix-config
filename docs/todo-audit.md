@@ -34,7 +34,6 @@ presenting them as active configuration.
 | Custom packages/perSystem | Add derivations/wrappers only for concrete needs; retain service/configuration modules at their own layer. Consider [nix-wrapper-modules](https://birdeehub.github.io/nix-wrapper-modules/md/getting-started.html). |
 | [Terranix](https://terranix.org/) | No tracked HCL project exists here; identify the infrastructure repository and require an unchanged plan for a trial conversion. |
 | Devshell templates | Reuse the seven named shells; create standalone templates when a project needs independently pinned versions. |
-| Pure direnv | Compare entry time and equivalent scripts/hooks before replacing devenv. Quieter output is a separate choice. |
 
 ## Archived material
 

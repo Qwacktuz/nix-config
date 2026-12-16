@@ -54,7 +54,8 @@ managed packages. Individual apps may have their own update mechanisms.
 
 ## Development and validation
 
-`direnv allow` loads the default devenv shell; alternatively use `nix develop`.
+`direnv allow` loads the default dev shell (`mkShell` with
+[git-hooks.nix](https://github.com/cachix/git-hooks.nix)); alternatively use `nix develop`.
 It provides `napply`, `nfmt`, `ncheck`, formatting hooks, and a staged Gitleaks
 hook. Project shells are `go`, `rust`, `jvm`, `python`, `web`, `infra`, and `c`:
 

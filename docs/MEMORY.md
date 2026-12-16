@@ -6,8 +6,8 @@ maintenance notes; historical implementation details remain in Git history.
 ## Structure and invariants
 
 - `flake.nix` is handwritten. Inputs are pinned in `.tack/pins.toml` and moved
-  with `tack update`; never edit the lock or resolver by hand. `devenv-root` is
-  the only native flake input. Keep interdependent pins in the same group.
+  with `tack update`; never edit the lock or resolver by hand. The flake has
+  no native inputs. Keep interdependent pins in the same group.
 - A patched pin must be built on each machine, including CI, before the flake
   can be evaluated there. See [tack.md](tack.md#patched-pins-on-other-machines).
 - `modules/` is imported as flake-parts modules using import-tree. Keep plain

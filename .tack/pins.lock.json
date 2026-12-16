@@ -1,8 +1,8 @@
 {
   "$declared": {
     "apple-silicon": "github:nix-community/nixos-apple-silicon",
-    "devenv": "github:cachix/devenv",
     "flake-parts": "github:hercules-ci/flake-parts",
+    "git-hooks": "github:cachix/git-hooks.nix",
     "home-manager": "github:nix-community/home-manager/master",
     "homebrew-cask": "github:homebrew/homebrew-cask",
     "homebrew-core": "github:homebrew/homebrew-core",
@@ -26,15 +26,6 @@
     "lastModified": 1797365763,
     "public": true
   },
-  "devenv": {
-    "type": "github",
-    "owner": "cachix",
-    "repo": "devenv",
-    "rev": "e3f2634a300e0a638d8968863d83aa17b8b0d97a",
-    "narHash": "sha256-0UJgt45sTL4YtV1fVtX/91pT3+3LE3G5ZGzx4BvfAK0=",
-    "lastModified": 1797333141,
-    "public": true
-  },
   "flake-parts": {
     "type": "github",
     "owner": "hercules-ci",
@@ -42,6 +33,15 @@
     "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493,
+    "public": true
+  },
+  "git-hooks": {
+    "type": "github",
+    "owner": "cachix",
+    "repo": "git-hooks.nix",
+    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+    "lastModified": 1796777749,
     "public": true
   },
   "home-manager": {

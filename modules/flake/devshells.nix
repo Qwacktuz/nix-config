@@ -1,24 +1,7 @@
+{ inputs, ... }:
 {
-  inputs,
-  lib,
-  config,
-  ...
-}:
-{
-  # devenv's flake module always exports deprecated `devenv-up`/`devenv-test`
-  # packages (they warn on every check). Re-export packages without them.
-  flake.packages = lib.mkForce (
-    lib.genAttrs config.systems (
-      system:
-      removeAttrs config.allSystems.${system}.packages [
-        "devenv-up"
-        "devenv-test"
-      ]
-    )
-  );
-
   imports = [
-    inputs.devenv.flakeModule
+    inputs.git-hooks.flakeModule
     inputs.treefmt-nix.flakeModule
   ];
 
@@ -30,7 +13,6 @@
         curl
         git
         zip
-        devenv
         sops
         age
         ssh-to-age
@@ -66,22 +48,17 @@
         ];
       };
 
-      devenv.shells.default = {
-        name = "nix-dev";
-        devenv.root = lib.mkOverride 900 (builtins.toString ../..);
+      pre-commit = {
+        # treefmt already has its own check, and the Gitleaks hook needs a Git
+        # index, which the build sandbox does not have.
+        check.enable = false;
 
-        packages = commonPackages;
-
-        # Unused; on Linux these outputs need extra inputs (mk-shell-bin, nix2container).
-        containers = lib.mkForce { };
-
-        git-hooks.hooks.treefmt.enable = true;
-        git-hooks.hooks.treefmt.package = config.treefmt.build.wrapper;
+        # The treefmt hook uses config.treefmt.build.wrapper automatically.
+        settings.hooks.treefmt.enable = true;
         # Built-in hook: entry is the binary, args hold the subcommand.
-        git-hooks.hooks.gitleaks = {
+        settings.hooks.gitleaks = {
           enable = true;
           name = "Gitleaks staged secrets scan";
-          package = pkgs.gitleaks;
           args = [
             "git"
             "--pre-commit"
@@ -90,14 +67,24 @@
             "--no-banner"
           ];
         };
+      };
 
-        enterShell = ''
+      devShells.default = pkgs.mkShell {
+        name = "nix-dev";
+        # Installs the hooks and puts their tools on PATH.
+        inputsFrom = [ config.pre-commit.devShell ];
+
+        packages = commonPackages ++ [
+          (pkgs.writeShellScriptBin "napply" "exec nh ${
+            if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "os"
+          } switch \"$@\"")
+          (pkgs.writeShellScriptBin "nfmt" "exec ${config.treefmt.build.wrapper}/bin/treefmt \"$@\"")
+          (pkgs.writeShellScriptBin "ncheck" "exec nix flake check \"$@\"")
+        ];
+
+        shellHook = ''
           echo "❄️ Nix devshell loaded | 'napply' to rebuild | 'nfmt' to format | 'ncheck' to lint"
         '';
-
-        scripts.napply.exec = "nh ${if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "os"} switch";
-        scripts.nfmt.exec = "${config.treefmt.build.wrapper}/bin/treefmt";
-        scripts.ncheck.exec = "nix flake check";
       };
     };
 }

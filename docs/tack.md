@@ -1,7 +1,7 @@
 # Pinning inputs with tack
 
-[tack](https://github.com/manic-systems/tack) pins every input except
-`devenv-root`. Nix still evaluates and builds the configuration. See the
+[tack](https://github.com/manic-systems/tack) pins every input; the flake has
+no native inputs. Nix still evaluates and builds the configuration. See the
 [v2.0.0 pin reference](https://github.com/manic-systems/tack/blob/v2.0.0/docs/pins-toml.md)
 for every option.
 
@@ -15,11 +15,9 @@ for every option.
 | `.tack/patches/` | Patches applied to pins | Local patches only |
 | `.tack/diffs/` | Generated diffs of patched pins | No |
 | `flake.nix` | Imports `.tack` and passes the pins to flake-parts | Yes |
-| `flake.lock` | Locks only `devenv-root` | No |
+| `flake.lock` | Empty: there are no native inputs | No |
 
-`devenv-root` is a native input because `.envrc` replaces it with
-`--override-input`, which cannot replace tack pins. `nix flake update` does not
-update them either.
+`nix flake update` does not update tack pins.
 
 In modules, use `inputs.NAME`. `self.inputs` and flake-parts' `inputs'` contain
 only native flake inputs. Commit everything under `.tack` that Git does not
@@ -36,7 +34,7 @@ All pins are in use. These groups can be updated separately:
 | --- | --- | --- |
 | `system` | `nixpkgs`, `nix-darwin`, `home-manager`, `sops-nix`, `apple-silicon`, `stylix`, `spicetify-nix`, `nix-jetbrains-plugins` | Stylix sets Home Manager options; JetBrains plugin data must match the IDE versions in nixpkgs |
 | `brew` | `nix-homebrew`, `homebrew-core`, `homebrew-cask` | Homebrew must be able to read the pinned taps |
-| `dev` | `flake-parts`, `import-tree`, `systems`, `devenv`, `treefmt-nix` | Flake plumbing and the dev shell |
+| `dev` | `flake-parts`, `import-tree`, `systems`, `git-hooks`, `treefmt-nix` | Flake plumbing and the dev shell |
 
 Groups do not detect dependencies. If two pins must match, put them in the same
 group. Only Cholla evaluates `nix-jetbrains-plugins` and `apple-silicon`. Only
