@@ -38,7 +38,6 @@
       "vesktop"
       "proton-mail"
       "proton-mail-bridge"
-      "mos"
       "monitorcontrol"
       "middleclick"
       "linearmouse"
