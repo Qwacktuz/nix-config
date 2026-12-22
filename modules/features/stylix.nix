@@ -18,6 +18,11 @@
         (
           { config, lib, ... }:
           {
+            # River does not run on macOS. Its target still sets the renamed
+            # wayland.windowManager.river option and warns on every eval:
+            # https://github.com/nix-community/stylix/issues/2582
+            stylix.targets.river.enable = false;
+
             programs.desktoppr = {
               enable = true;
               settings = {
