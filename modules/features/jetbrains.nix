@@ -46,6 +46,11 @@
         "com.github.copilot"
       ];
 
+      # nixpkgs moved the IDEs from pkgs.jetbrains.* to top-level attributes.
+      packages = {
+        idea = pkgs.intellij-idea;
+        inherit (pkgs) pycharm webstorm;
+      };
       launchers = {
         idea = "/Applications/IntelliJ IDEA.app/Contents/MacOS/idea";
         pycharm = "/Applications/PyCharm.app/Contents/MacOS/pycharm";
@@ -67,7 +72,7 @@
           ''
         else
           let
-            ide = pkgs.jetbrains.${name};
+            ide = packages.${name};
             # Plugins published for this exact IDE version. A new IDE release
             # can land in nixpkgs before a plugin is rebuilt for it; skip those
             # plugins with a warning rather than fail the whole host, so
