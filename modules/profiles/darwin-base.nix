@@ -41,7 +41,9 @@
 
           trackpad = {
             Clicking = true;
-            TrackpadThreeFingerDrag = true;
+            # Off keeps the three-finger swipe for desktops and leaves
+            # three-finger click and tap to MiddleClick.
+            TrackpadThreeFingerDrag = false;
           };
 
           screencapture = {
