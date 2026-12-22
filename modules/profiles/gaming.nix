@@ -6,6 +6,7 @@
     ];
     homebrew.casks = [
       "parsec"
+      "moonlight"
       "steam"
       "nvidia-geforce-now"
       "prismlauncher"
