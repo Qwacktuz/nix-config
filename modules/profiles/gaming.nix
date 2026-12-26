@@ -14,6 +14,21 @@
       "porting-kit"
       "inputconfig"
     ];
+
+    # Float games instead of tiling them, so their own fullscreen/borderless
+    # modes work. Matches on path, so new Steam and Wine games need no entry.
+    services.aerospace.settings.on-window-detected = [
+      {
+        "if" = builtins.concatStringsSep " || " [
+          "test %{app-exec-path} ~= steamapps/common" # Native Steam games
+          "test %{app-exec-path} ~= /wine" # Porting Kit and CrossOver
+          "test %{app-exec-path} ~= PrismLauncher/java" # Minecraft
+          "test %{app-bundle-id} = com.nvidia.gfnpc.mall" # GeForce NOW
+          "test %{app-bundle-id} = com.moonlight-stream.Moonlight"
+        ];
+        run = "layout floating";
+      }
+    ];
   };
 
   flake.modules.homeManager.profile-gaming = { pkgs, lib, ... }: {
