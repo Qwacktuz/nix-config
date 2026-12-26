@@ -11,6 +11,7 @@
       "nvidia-geforce-now"
       "prismlauncher"
       "crossover"
+      "inputconfig"
     ];
   };
 
